@@ -1,0 +1,177 @@
+---
+title: "Week 1 Live Demo: Introduction to R & RStudio"
+subtitle: "SDSB210: R for Social Science"
+author: "Ujjayini Das"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    embed-resources: true
+execute:
+  echo: true
+---
+
+## Welcome to Week 1!
+
+This Quarto document (`.qmd`) accompanies our **Week 1 Lecture Slides**. You can run each gray R code chunk individually by clicking the small green **Play** button (`▶`) in the top-right corner of the chunk, or by placing your cursor on a line and pressing `Ctrl + Enter` (Windows) / `Cmd + Enter` (Mac).
+
+When you are finished exploring, click the **Render** button at the top of RStudio to compile the entire document into a clean HTML report!
+
+---
+
+## 1. Writing Good Code: Comments (`#`)
+
+In R, anything written after a hashtag (`#`) on a line is a **comment**. R completely ignores comments when running your code—they exist to explain your reasoning to yourself and other researchers.
+
+```{r}
+# This entire line is a comment. R ignores it.
+
+# Calculate the average age of two survey participants:
+(21 + 23) / 2   # You can also place comments at the end of a line of code!
+```
+
+---
+
+## 2. Creating, Retrieving & Managing Objects
+
+R stores information inside **objects** (labeled containers in your computer's memory). We assign values using the assignment arrow `<-` (shortcut: `Alt + -` on Windows, `Option + -` on Mac) or `=`.
+
+### Assigning and Printing Objects
+Remember: the **object name** always goes on the **LEFT**, and the **value** goes on the **RIGHT**.
+
+```{r}
+# Store 150 inside an object named 'sample_size'
+sample_size <- 150
+
+# Using '=' does the exact same thing
+control_group = 75
+
+# Retrieve and display the stored values in two ways:
+print(sample_size)   # Explicit approach (preferred)
+print(control_group)
+control_group        # Typing the name alone also prints its value
+```
+
+### Overwriting and Removing Objects
+If you assign a new value to an object name that already exists, R overwrites the old value immediately without asking for confirmation.
+
+```{r}
+# Overwrite 'sample_size' with a new number
+sample_size <- 200
+print(sample_size)
+
+# Remove a specific object from your Global Environment
+remove(control_group)
+```
+
+If we try to print `control_group` after removing it, R tells us it no longer exists:
+
+```{r}
+#| error: true
+print(control_group)
+```
+
+---
+
+## 3. Rules & Style for Naming Objects
+
+R enforces strict rules for object names, alongside community style guidelines that keep your scripts readable:
+
+* **Must** start with a letter (can contain numbers after the first letter).
+* **Cannot** contain spaces.
+* **Strictly case-sensitive** (`age` and `Age` are completely different objects).
+* **Best practice:** Keep names brief, lowercase, and separate words with underscores (`_`).
+
+```{r}
+# Good style: clear, lowercase, underscores, spaces around '<-'
+mean_score <- 85.4
+study_year_2 <- 2027
+
+print(mean_score)
+print(study_year_2)
+```
+
+### Common Naming & Syntax Pitfalls
+Notice what happens when we break R's naming or punctuation rules:
+
+```{r}
+#| error: true
+# Error 1: Object names cannot start with a number
+2nd_score <- 90
+```
+
+```{r}
+#| error: true
+# Error 2: Case sensitivity (we created 'mean_score', not 'Mean_score')
+print(Mean_score)
+```
+
+```{r}
+#| error: true
+# Error 3: Do not put periods at the end of lines of R code
+print(mean_score).
+```
+
+---
+
+## 4. Basic Math Operations
+
+At its foundation, R works just like a scientific calculator and follows standard order of operations (**PEMDAS**).
+
+```{r}
+# Basic arithmetic
+5 + 3        # Addition -> 8
+10 - 4       # Subtraction -> 6
+6 * 7        # Multiplication -> 42
+20 / 5       # Division -> 4
+
+# Exponents, square roots, and absolute values
+3 ^ 2        # Exponentiation (3 squared) -> 9
+3 ** 2       # Double asterisk also works for exponents -> 9
+sqrt(16)     # Square root -> 4
+abs(-12)     # Absolute value -> 12
+
+# Order of operations with parentheses
+10 + 6 / 2       # Division happens first -> 13
+(10 + 6) / 2     # Parentheses happen first -> 8
+```
+
+---
+
+## 5. Doing Math with Objects
+
+Once numbers are stored inside objects, you can use those object names in mathematical formulas just like regular numbers.
+
+```{r}
+# Store survey counts from two experimental conditions
+group_a <- 45
+group_b <- 55
+
+# Calculate total sample size and save it as a new object
+total_n <- group_a + group_b
+print(total_n)
+
+# Calculate the proportion and percentage of participants in Group A
+prop_a <- group_a / total_n
+pct_a  <- prop_a * 100
+
+print(prop_a)
+print(pct_a)
+```
+
+---
+
+## 6. Try It Yourself! 
+
+Use the empty code chunk below to test your skills before moving on to Week 2:
+
+1. Create an object called `tuition` and assign it the value `5500`.
+2. Create an object called `books` and assign it the value `450`.
+3. Create a third object called `total_cost` that adds `tuition` and `books` together, and print the result.
+
+```{r}
+# Write your practice code below and click the green Play button!
+
+
+```
